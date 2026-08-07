@@ -1,59 +1,68 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 📝 Studi Kasus — Sistem Blog Sederhana
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Sistem Blog Sederhana** adalah aplikasi web manajemen konten (CMS) berbasis framework **Laravel**. Proyek ini dibuat sebagai studi kasus untuk mengimplementasikan fitur CRUD (Create, Read, Update, Delete) artikel, pengelompokan kategori, dan pengelolaan pengguna secara efisien.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## ✨ Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- 🔐 **Autentikasi Pengguna**: Registrasi, Login, dan Logout sistem secara aman.
+- ✍️ **Manajemen Artikel (Posts CRUD)**: Membuat, membaca, mengedit, dan menghapus postingan artikel.
+- 🏷️ **Pengelompokan Kategori**: Pengorganisasian artikel berdasarkan topik/kategori.
+- 🔍 **Pencarian & Detail Artikel**: Fitur untuk mencari postingan blog dan membaca konten secara penuh.
+- 🎨 **Desain Responsif**: Antarmuka web yang nyaman diakses dari perangkat desktop maupun mobile.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## 🛠️ Teknologi yang Digunakan
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- **Backend**: PHP 8.x, [Laravel Framework](https://laravel.com/)
+- **Frontend**: Blade Templating, Vite, CSS3
+- **Database**: MySQL / MariaDB
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## 📁 Struktur Utama Proyek
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```text
+Studi-Kasus-Sistem-Blog-Sederhana/
+├── app/                      # Controllers, Models, & Middleware
+├── config/                   # File konfigurasi aplikasi
+├── database/                 # Migration & Database Seeders
+├── resources/views/          # Tampilan UI (Blade Templates)
+├── routes/web.php            # Route endpoint aplikasi web
+├── public/                   # Asset publik (gambar, css, js)
+├── vite.config.js            # Konfigurasi bundler Vite
+└── README.md                 # Dokumentasi proyek
 
-### Premium Partners
+🚀 Cara Menjalankan Project
+Ikuti langkah-langkah di bawah ini untuk menjalankan aplikasi di lingkungan lokal:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+1. Clone Repository
+bash
+git clone https://github.com/avnn1/Studi-Kasus-Sistem-Blog-Sederhana.git
+cd Studi-Kasus-Sistem-Blog-Sederhana
+2. Install Dependensi PHP & Node.js
+bash
+composer install
+npm install
+3. Konfigurasi Environment File
+Salin file .env.example menjadi .env:
 
-## Contributing
+bash
+cp .env.example .env
+Buka file .env di text editor Anda lalu sesuaikan nama database (DB_DATABASE), username, dan password-nya.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+4. Generate App Key & Jalankan Migrasi Database
+bash
+php artisan key:generate
+php artisan migrate --seed
+5. Jalankan Application Server & Build Assets
+Jalankan dua perintah berikut pada dua terminal terpisah:
 
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+bash
+# Terminal 1: Jalankan Server Laravel
+php artisan serve
+# Terminal 2: Jalankan Asset Bundler Vite
+npm run dev
+Buka browser Anda dan akses aplikasi di http://127.0.0.1:8000.
